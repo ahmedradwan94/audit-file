@@ -1,1 +1,84 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// M3 theme with azure palette matching the demo
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: 'Plus Jakarta Sans',
+    density: 0,
+  ));
+}
+
+// Google Font
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.5;
+  min-height: 100vh;
+  color-scheme: light;
+  margin: 0;
+}
+
+// Answer pill color tokens
+:root {
+  // Fit (green - Group A)
+  --pill-fit-bg: #dcfce7;
+  --pill-fit-text: #15803d;
+  --pill-fit-border: #bbf7d0;
+  --pill-fit-hover: #bbf7d0;
+  --pill-fit-selected-bg: #15803d;
+
+  // Non-Effective (amber - Group A)
+  --pill-non-effective-bg: #fef3c7;
+  --pill-non-effective-text: #d97706;
+  --pill-non-effective-border: #fde68a;
+  --pill-non-effective-hover: #fde68a;
+  --pill-non-effective-selected-bg: #d97706;
+
+  // Non-Fit (red - Group B)
+  --pill-non-fit-bg: #fee2e2;
+  --pill-non-fit-text: #dc2626;
+  --pill-non-fit-border: #fecaca;
+  --pill-non-fit-hover: #fecaca;
+  --pill-non-fit-selected-bg: #dc2626;
+
+  // For Discussion (purple - Group B)
+  --pill-for-discussion-bg: #ede9fe;
+  --pill-for-discussion-text: #7c3aed;
+  --pill-for-discussion-border: #ddd6fe;
+  --pill-for-discussion-hover: #ddd6fe;
+  --pill-for-discussion-selected-bg: #7c3aed;
+}
+
+// Material expansion panel overrides
+.mat-expansion-panel:not(.mat-elevation-z) {
+  box-shadow: none;
+}
+
+.mat-expansion-panel-header {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.mat-expansion-panel-body {
+  padding: 0;
+}
